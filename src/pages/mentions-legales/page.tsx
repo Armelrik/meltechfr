@@ -1,10 +1,14 @@
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
+import Layout from "@/components/Layout";
+import Seo from "@/components/Seo";
 
 export default function MentionsLegales() {
   return (
-    <>
-      <Navbar />
+    <Layout>
+      <Seo
+        title="Mentions légales | Meltech France"
+        description="Mentions légales du site meltech.fr, édité par Meltech France à Sartrouville."
+        path="/mentions-legales"
+      />
       <section className="py-20 pt-40 container mx-auto px-4">
         <div className="max-w-4xl mx-auto glass-card p-10 rounded-2xl animate-fade-in">
           <h1 className="text-4xl font-bold mb-6 text-gradient">
@@ -76,7 +80,6 @@ export default function MentionsLegales() {
           </div>
         </div>
       </section>
-      <Footer />
-    </>
+      </Layout>
   );
 }

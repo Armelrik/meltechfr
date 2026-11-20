@@ -1,10 +1,14 @@
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
+import Layout from "@/components/Layout";
+import Seo from "@/components/Seo";
 
 export default function PolitiqueConfidentialite() {
   return (
-    <>
-      <Navbar />
+    <Layout>
+      <Seo
+        title="Politique de confidentialité | Meltech France"
+        description="Comment Meltech France collecte et protège vos données personnelles."
+        path="/politique-de-confidentialite"
+      />
 
       <section className="py-20 pt-40 container mx-auto px-4">
         <div className="max-w-4xl mx-auto glass-card p-10 rounded-2xl animate-fade-in">
@@ -77,7 +81,6 @@ export default function PolitiqueConfidentialite() {
           </div>
         </div>
       </section>
-      <Footer />
-    </>
+      </Layout>
   );
 }

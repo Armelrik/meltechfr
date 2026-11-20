@@ -1,60 +1,47 @@
-import { Toaster } from "@/components/ui/toaster";
+import React from "react";
+import { BrowserRouter } from "react-router-dom";
+import { StaticRouter } from "react-router-dom/server";
+import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
+import { SpeedInsights } from "@vercel/speed-insights/react";
+import { Analytics } from "@vercel/analytics/react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import ServicesPage from "./pages/ServicesPage";
-import ContactPage from "./pages/ContactPage";
-import NotFound from "./pages/NotFound";
-import LoginPage from "./pages/admin/LoginPage";
-import DashboardPage from "./pages/admin/DashboardPage";
-import ProtectedRoute from "./components/admin/ProtectedRoute";
-import MentionsLegales from "./pages/mentions-legales/page";
-import CGV from "./pages/cgv/page";
-import PolitiqueConfidentialite from "./pages/politique-confidentialite/page";
-import { Helmet } from "react-helmet-async";
+import { AppRoutes } from "./routes";
+import ScrollToTop from "./components/ScrollToTop";
 
-const queryClient = new QueryClient();
+interface AppProps {
+  /** Fourni uniquement lors du pré-rendu (build) */
+  url?: string;
+  helmetContext?: { helmet?: HelmetServerState };
+}
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      {/* <Helmet>
-        <title>Meltech France — Création de sites web et apps</title>
-        <meta
-          name="description"
-          content="Agence digitale créant des sites web modernes, applications mobiles et solutions Cloud pour entrepreneurs et entreprises."
-        />
-      </Helmet> */}
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/admin/login" element={<LoginPage />} />
-          <Route path="/mentions-legales" element={<MentionsLegales />} />
-          <Route
-            path="/politique-de-confidentialite"
-            element={<PolitiqueConfidentialite />}
-          />
-          <Route path="/cgv" element={<CGV />} />
-          <Route
-            path="/admin/dashboard"
-            element={
-              <ProtectedRoute>
-                <DashboardPage />
-              </ProtectedRoute>
-            }
-          />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+/**
+ * Arbre unique, partagé par le navigateur (main.tsx) et le pré-rendu (entry-server.tsx) :
+ * les deux doivent être strictement identiques pour que l'hydratation réussisse.
+ */
+const App = ({ url, helmetContext }: AppProps) => {
+  const routes = (
+    <>
+      <ScrollToTop />
+      <AppRoutes />
+    </>
+  );
+  return (
+    <React.StrictMode>
+      <HelmetProvider context={helmetContext}>
+        <TooltipProvider>
+          <Sonner />
+          {url !== undefined ? (
+            <StaticRouter location={url}>{routes}</StaticRouter>
+          ) : (
+            <BrowserRouter>{routes}</BrowserRouter>
+          )}
+        </TooltipProvider>
+        <SpeedInsights />
+        <Analytics />
+      </HelmetProvider>
+    </React.StrictMode>
+  );
+};
 
 export default App;

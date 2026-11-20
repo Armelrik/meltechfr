@@ -1,49 +1,28 @@
-import Navbar from "@/components/Navbar";
-import AnimatedBackground from "@/components/AnimatedBackground";
+import Layout from "@/components/Layout";
+import Seo from "@/components/Seo";
 import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
 import Services from "@/components/Services";
-import AISuggestion from "@/components/AISuggestion";
+import Realisations from "@/components/Realisations";
+import ProjectAssistant from "@/components/ProjectAssistant";
 import Pricing from "@/components/Pricing";
-import Testimonials from "@/components/Testimonials";
-import Footer from "@/components/Footer";
-import ContactPage from "./ContactPage";
-import { Helmet } from "react-helmet-async";
+import ContactSection from "@/components/ContactSection";
 
-const Index = () => {
-  return (
-    <>
-      <Helmet>
-        <title>Meltech — Création de sites web sur mesure</title>
-        <meta
-          name="description"
-          content="Agence digitale Meltech France — Sites web, Apps, UX/UI, conseil digital."
-        />
-        <meta property="og:image" content="/preview.png" />
-      </Helmet>
-
-      <div className="min-h-screen relative">
-        <AnimatedBackground />
-        <Navbar />
-        <Hero />
-        <Stats />
-        <Services />
-        <AISuggestion />
-        <Pricing />
-        <Testimonials />
-        <ContactPage />
-        <a
-          href="https://wa.me/33761930969"
-          className="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg z-50 hover:scale-110 transition"
-          aria-label="WhatsApp"
-        >
-          W
-        </a>
-
-        {/* <Footer /> */}
-      </div>
-    </>
-  );
-};
+const Index = () => (
+  <Layout>
+    <Seo
+      title="Meltech France — Création de sites web et applications à Sartrouville (78)"
+      description="Agence web à Sartrouville : création de sites vitrines, e-commerce et applications mobiles sur mesure pour entrepreneurs et TPE. Hébergement 1 an inclus, 3 mois de maintenance offerts."
+      path="/"
+    />
+    <Hero />
+    <Stats />
+    <Services />
+    <Realisations />
+    <ProjectAssistant />
+    <Pricing />
+    <ContactSection source="accueil" />
+  </Layout>
+);
 
 export default Index;

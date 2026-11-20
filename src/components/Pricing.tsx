@@ -1,10 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { trackEvent } from "@/lib/analytics";
 
 const Pricing = () => {
-  const navigate = useNavigate();
-
   const packs = [
     {
       name: "Starter",
@@ -61,7 +59,7 @@ const Pricing = () => {
   ];
 
   return (
-    <section className="py-20 relative">
+    <section id="tarifs" className="py-20 relative scroll-mt-24">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
@@ -76,7 +74,7 @@ const Pricing = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {packs.map((pack, index) => (
             <div
-              key={index}
+              key={pack.name}
               className={`glass-card p-8 rounded-2xl relative animate-scale-in ${
                 pack.popular ? "border-2 border-primary glow" : ""
               }`}
@@ -125,7 +123,12 @@ const Pricing = () => {
                 variant={pack.popular ? "secondary" : "outline"}
                 size="lg"
                 className="w-full"
-                onClick={() => navigate("/contact")}
+                onClick={() => {
+                  trackEvent("pack_select", { pack: pack.name });
+                  document
+                    .getElementById("contact")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }}
               >
                 Choisir ce pack
               </Button>

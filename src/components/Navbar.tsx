@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/logo.jpeg";
+import logo from "@/assets/logo.webp";
+import { trackEvent } from "@/lib/analytics";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,8 +24,8 @@ const Navbar = () => {
   const navLinks = [
     { name: "Accueil", path: "/" },
     { name: "Services", path: "/services" },
+    { name: "Réalisations", path: "/#realisations" },
     { name: "Contact", path: "/contact" },
-    { name: "Webmail", path: "https://mail.meltech.fr", external: true },
   ];
 
   const handleNavClick = (path: string) => {
@@ -35,6 +36,7 @@ const Navbar = () => {
   };
 
   const handleCTA = () => {
+    trackEvent("cta_click", { location: "navbar", path: location.pathname });
     if (location.pathname === "/") {
       const contactSection = document.getElementById("contact");
       if (contactSection) {
@@ -62,7 +64,9 @@ const Navbar = () => {
           >
             <img
               src={logo}
-              alt="Meltech France Logo"
+              alt="Meltech France"
+              width={48}
+              height={48}
               className="h-12 w-12 object-contain transition-transform group-hover:scale-110 group-hover:rotate-3"
             />
             <span className="text-xl font-bold text-foreground hidden sm:block">
@@ -106,7 +110,8 @@ const Navbar = () => {
           <button
             className="md:hidden p-2 rounded-lg glass-card transition-all hover:scale-110"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
+            aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={isOpen}
           >
             {isOpen ? (
               <X className="h-6 w-6 animate-scale-in" />

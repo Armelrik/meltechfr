@@ -1,10 +1,14 @@
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
+import Layout from "@/components/Layout";
+import Seo from "@/components/Seo";
 
 export default function CGV() {
   return (
-    <>
-      <Navbar />
+    <Layout>
+      <Seo
+        title="Conditions générales de vente | Meltech France"
+        description="Conditions générales de vente des prestations de Meltech France : sites web, applications mobiles, hébergement et maintenance."
+        path="/cgv"
+      />
 
       <section className="py-20 pt-40 container mx-auto px-4">
         <div className="max-w-4xl mx-auto glass-card p-10 rounded-2xl animate-fade-in">
@@ -88,7 +92,6 @@ export default function CGV() {
           </div>
         </div>
       </section>
-      <Footer />
-    </>
+      </Layout>
   );
 }
