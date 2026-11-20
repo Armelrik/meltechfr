@@ -14,8 +14,8 @@ const Footer = () => (
         <div>
           <div className="text-gradient font-bold text-2xl mb-4">Meltech France</div>
           <p className="text-muted-foreground text-sm mb-4">
-            Agence web à Sartrouville (78) : sites web et applications mobiles
-            sur mesure pour entrepreneurs et TPE.
+            Agence web : sites, applications et solutions digitales sur mesure
+            pour les entrepreneurs et les TPE.
           </p>
           <a
             href={SITE.googleBusiness}
@@ -30,7 +30,7 @@ const Footer = () => (
 
         <div>
           <h2 className="font-semibold mb-4 text-base">Nos services</h2>
-          <ul className="space-y-2 text-sm">
+          <ul className="space-y-2 text-sm columns-1">
             {SERVICES.map((s) => (
               <li key={s.slug}>
                 <Link to={`/services/${s.slug}`} className={linkClass}>

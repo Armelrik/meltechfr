@@ -20,7 +20,7 @@ export const businessJsonLd = {
   logo: `${SITE.url}/logo.png`,
   image: SITE.ogImage,
   description:
-    "Agence de création de sites web et d'applications mobiles sur mesure à Sartrouville (Yvelines).",
+    "Agence web : création de sites, d'applications mobiles et solutions digitales sur mesure pour entrepreneurs et TPE.",
   email: SITE.email,
   telephone: "+33761930969",
   priceRange: "€€",

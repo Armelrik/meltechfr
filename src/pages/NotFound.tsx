@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import Seo from "@/components/Seo";
 import { Button } from "@/components/ui/button";
+import BookCallButton from "@/components/BookCallButton";
 
 const NotFound = () => (
   <Layout>
@@ -20,9 +21,7 @@ const NotFound = () => (
         <Button asChild variant="secondary" size="lg">
           <Link to="/">Retour à l'accueil</Link>
         </Button>
-        <Button asChild variant="outline" size="lg">
-          <Link to="/contact">Nous contacter</Link>
-        </Button>
+        <BookCallButton location="404" variant="outline" />
       </div>
     </section>
   </Layout>

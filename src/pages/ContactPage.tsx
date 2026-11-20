@@ -5,8 +5,8 @@ import ContactSection from "@/components/ContactSection";
 const ContactPage = () => (
   <Layout>
     <Seo
-      title="Contact — Devis site web et application | Meltech France"
-      description="Parlez-nous de votre projet de site web ou d'application mobile. Meltech France, agence digitale à Sartrouville (78) : devis gratuit par email, téléphone ou WhatsApp."
+      title="Réserver un appel de 15 min | Meltech France"
+      description="Réservez un appel gratuit de 15 min pour parler de votre projet de site ou d'application. Maquette offerte sous 48 h, paiement en 3 fois."
       path="/contact"
     />
     <div className="pt-12">

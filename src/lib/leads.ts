@@ -3,13 +3,15 @@ import { trackEvent } from "./analytics";
 
 export interface Lead {
   name: string;
-  email: string;
+  email?: string;
   phone?: string;
   projectType?: string;
   budget?: string;
   description: string;
   /** Formulaire d'origine, pour savoir lequel convertit. */
   source: string;
+  /** Début de l'objet de l'email */
+  subjectPrefix?: string;
 }
 
 /** Envoie une demande vers contact@meltech.fr via Web3Forms. */
@@ -19,16 +21,15 @@ export async function submitLead(lead: Lead): Promise<boolean> {
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
       access_key: WEB3FORMS_KEY,
-      subject: `Nouveau contact (${lead.source}) : ${lead.projectType || "projet"}`,
+      subject: `${lead.subjectPrefix || "Nouveau contact"} (${lead.source}) : ${lead.projectType || "projet"}`,
       from_name: lead.name,
-      email: lead.email,
-      replyto: lead.email,
+      ...(lead.email ? { email: lead.email, replyto: lead.email } : {}),
       message: [
         `Nom : ${lead.name}`,
-        `Email : ${lead.email}`,
+        `Email : ${lead.email || "Non fourni"}`,
         `Téléphone : ${lead.phone || "Non fourni"}`,
         `Type de projet : ${lead.projectType || "Non précisé"}`,
-        `Budget : ${lead.budget || "Non spécifié"}`,
+        ...(lead.budget ? [`Budget : ${lead.budget}`] : []),
         `Formulaire : ${lead.source}`,
         "",
         "Description :",

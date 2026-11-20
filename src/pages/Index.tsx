@@ -4,22 +4,20 @@ import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
 import Services from "@/components/Services";
 import Realisations from "@/components/Realisations";
-import ProjectAssistant from "@/components/ProjectAssistant";
 import Pricing from "@/components/Pricing";
 import ContactSection from "@/components/ContactSection";
 
 const Index = () => (
   <Layout>
     <Seo
-      title="Meltech France — Création de sites web et applications à Sartrouville (78)"
-      description="Agence web à Sartrouville : création de sites vitrines, e-commerce et applications mobiles sur mesure pour entrepreneurs et TPE. Hébergement 1 an inclus, 3 mois de maintenance offerts."
+      title="Meltech France — Agence web : sites, applications et croissance digitale"
+      description="Agence web : sites vitrines, e-commerce et applications mobiles sur mesure. Maquette offerte sous 48 h, paiement en 3 fois, 3 mois de maintenance offerts. Réservez un appel de 15 min."
       path="/"
     />
     <Hero />
     <Stats />
     <Services />
     <Realisations />
-    <ProjectAssistant />
     <Pricing />
     <ContactSection source="accueil" />
   </Layout>

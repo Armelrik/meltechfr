@@ -7,6 +7,8 @@ import Realisations from "@/components/Realisations";
 import NotFound from "./NotFound";
 import { getService, SERVICES } from "@/data/services";
 import { SITE } from "@/lib/site";
+import ServiceVisual from "@/components/ServiceVisual";
+import BookCallButton from "@/components/BookCallButton";
 
 const ServiceDetailPage = () => {
   const { slug } = useParams();
@@ -69,17 +71,25 @@ const ServiceDetailPage = () => {
             </div>
             <h1 className="text-4xl md:text-6xl font-bold mb-6">{service.title}</h1>
             <p className="text-xl text-muted-foreground mb-6">{service.description}</p>
-            <p className="text-lg">
-              À partir de{" "}
-              <span className="text-gradient font-bold text-2xl">{service.priceFrom}</span>
+            <p className="text-lg mb-8">
+              {service.priceFrom === "Sur devis" ? (
+                <span className="text-gradient font-bold text-2xl">Sur devis</span>
+              ) : (
+                <>
+                  À partir de{" "}
+                  <span className="text-gradient font-bold text-2xl">{service.priceFrom}</span>
+                </>
+              )}
+            </p>
+            <BookCallButton location="service-hero" context={service.title} />
+            <p className="text-sm text-muted-foreground mt-3">
+              Gratuit · Maquette offerte sous 48 h · Paiement en 3 fois
             </p>
           </div>
           <div className="glass-card p-4 rounded-2xl">
-            <img
-              src={service.image}
-              alt={service.title}
-              className="w-full h-[320px] object-cover rounded-xl"
-            />
+            <div className="h-[320px] rounded-xl overflow-hidden">
+              <ServiceVisual service={service} eager />
+            </div>
           </div>
         </div>
       </section>

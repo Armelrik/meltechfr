@@ -1,5 +1,4 @@
-import { Button } from "@/components/ui/button";
-import { Rocket, Eye } from "lucide-react";
+import BookCallButton from "@/components/BookCallButton";
 import heroImage from "@/assets/hero-bg.webp";
 import { trackEvent } from "@/lib/analytics";
 
@@ -30,7 +29,7 @@ const Hero = () => {
           <div className="mb-8 inline-block">
             <div className="glass px-6 py-2 rounded-full border border-white/20">
               <span className="text-gradient font-bold text-lg">
-                Agence web · Sartrouville (78)
+                Agence web
               </span>
             </div>
           </div>
@@ -45,34 +44,18 @@ const Hero = () => {
             nous donnons vie à vos projets digitaux.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button
-              variant="secondary"
-              size="lg"
-              className="group"
-              onClick={() => {
-                trackEvent("cta_click", { location: "hero", cta: "se-lancer" });
-                document
-                  .getElementById("contact")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }}
+          <div className="flex flex-col items-center gap-4">
+            <BookCallButton location="hero" className="text-base px-8 h-12" />
+            <p className="text-sm text-muted-foreground">
+              Gratuit · Maquette offerte sous 48 h · Paiement en 3 fois
+            </p>
+            <a
+              href="#realisations"
+              onClick={() => trackEvent("cta_click", { location: "hero", cta: "realisations" })}
+              className="text-sm underline underline-offset-4 text-muted-foreground hover:text-foreground transition-colors"
             >
-              <Rocket className="mr-2 group-hover:translate-x-1 transition-transform" />
-              Se lancer
-            </Button>
-            <Button
-              variant="secondary"
-              size="lg"
-              onClick={() => {
-                trackEvent("cta_click", { location: "hero", cta: "realisations" });
-                document
-                  .getElementById("realisations")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }}
-            >
-              <Eye className="mr-2" />
-              Voir nos réalisations
-            </Button>
+              ou voir nos réalisations
+            </a>
           </div>
         </div>
 

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import BookCallButton from "@/components/BookCallButton";
 import logo from "@/assets/logo.webp";
 import { trackEvent } from "@/lib/analytics";
 
@@ -9,7 +9,6 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,18 +34,6 @@ const Navbar = () => {
     }
   };
 
-  const handleCTA = () => {
-    trackEvent("cta_click", { location: "navbar", path: location.pathname });
-    if (location.pathname === "/") {
-      const contactSection = document.getElementById("contact");
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    } else {
-      navigate("/contact");
-    }
-    setIsOpen(false);
-  };
 
   return (
     <nav
@@ -75,7 +62,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1">
+          <div className="hidden lg:flex items-center space-x-1">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -93,22 +80,13 @@ const Navbar = () => {
           </div>
 
           {/* CTA Button Desktop */}
-          <div className="hidden md:block">
-            <Button
-              variant="secondary"
-              size="default"
-              onClick={handleCTA}
-              className="group"
-            >
-              <span className="group-hover:scale-110 inline-block transition-transform">
-                Se lancer
-              </span>
-            </Button>
+          <div className="hidden lg:block">
+            <BookCallButton location="navbar" size="default" label="Réserver un appel de 15 min" />
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 rounded-lg glass-card transition-all hover:scale-110"
+            className="lg:hidden p-2 rounded-lg glass-card transition-all hover:scale-110"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={isOpen}
@@ -123,7 +101,7 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden py-4 animate-fade-in">
+          <div className="lg:hidden py-4 animate-fade-in">
             <div className="flex flex-col space-y-2">
               {navLinks.map((link, index) => (
                 <Link
@@ -140,15 +118,9 @@ const Navbar = () => {
                   {link.name}
                 </Link>
               ))}
-              <Button
-                variant="secondary"
-                size="default"
-                className="mt-4 animate-fade-in"
-                style={{ animationDelay: "0.3s" }}
-                onClick={handleCTA}
-              >
-                Se lancer
-              </Button>
+              <div className="mt-4" onClickCapture={() => setIsOpen(false)}>
+                <BookCallButton location="navbar-mobile" className="w-full" />
+              </div>
             </div>
           </div>
         )}

@@ -9,6 +9,7 @@ import NotFound from "./NotFound";
 import { getLocalPage } from "@/data/locations";
 import { SERVICES } from "@/data/services";
 import { SITE } from "@/lib/site";
+import BookCallButton from "@/components/BookCallButton";
 
 const LocalPage = ({ slug }: { slug: string }) => {
   const page = getLocalPage(slug);
@@ -45,6 +46,9 @@ const LocalPage = ({ slug }: { slug: string }) => {
             {page.intro.map((p) => (
               <p key={p.slice(0, 32)}>{p}</p>
             ))}
+          </div>
+          <div className="mt-10">
+            <BookCallButton location="local-hero" />
           </div>
         </div>
       </section>

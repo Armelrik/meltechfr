@@ -1,4 +1,5 @@
-import { ExternalLink, Star } from "lucide-react";
+import { ExternalLink, Star, Sparkles } from "lucide-react";
+import type { Realisation } from "@/data/realisations";
 import { REALISATIONS } from "@/data/realisations";
 import { SITE } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
@@ -9,7 +10,9 @@ interface RealisationsProps {
 }
 
 const Realisations = ({ limit }: RealisationsProps) => {
-  const items = limit ? REALISATIONS.slice(0, limit) : REALISATIONS;
+  const featured = REALISATIONS.find((r) => r.featured);
+  const others = REALISATIONS.filter((r) => !r.featured);
+  const items = limit ? others.slice(0, limit) : others;
 
   return (
     <section id="realisations" className="py-20 relative scroll-mt-24">
@@ -23,6 +26,8 @@ const Realisations = ({ limit }: RealisationsProps) => {
             visiter.
           </p>
         </div>
+
+        {featured && <FeaturedCard r={featured} />}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {items.map((r) => (
@@ -99,5 +104,45 @@ const Realisations = ({ limit }: RealisationsProps) => {
     </section>
   );
 };
+
+const FeaturedCard = ({ r }: { r: Realisation }) => (
+  <a
+    href={r.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    onClick={() => trackEvent("realisation_click", { name: r.name, featured: true })}
+    className="glass-card rounded-3xl overflow-hidden group grid lg:grid-cols-5 max-w-7xl mx-auto mb-10 border-primary/40"
+  >
+    <div className="lg:col-span-3 relative overflow-hidden h-64 md:h-80 lg:h-full min-h-[18rem]">
+      <img
+        src={r.image}
+        alt={`Aperçu de ${r.name}`}
+        loading="lazy"
+        width={1200}
+        height={750}
+        className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+      />
+    </div>
+    <div className="lg:col-span-2 p-8 md:p-10 flex flex-col justify-center">
+      <span className="inline-flex items-center gap-2 gradient-bg text-white px-3 py-1 rounded-full text-xs font-semibold self-start mb-4">
+        <Sparkles className="w-3 h-3" />
+        Projet phare{r.inHouse ? " · produit maison" : ""}
+      </span>
+      <h3 className="text-3xl md:text-4xl font-bold mb-2 flex items-center gap-3">
+        {r.name}
+        <ExternalLink className="w-5 h-5 opacity-50 group-hover:opacity-100 transition-opacity" />
+      </h3>
+      <div className="text-primary font-medium mb-4">{r.sector}</div>
+      <p className="text-muted-foreground mb-6">{r.summary}</p>
+      <div className="flex flex-wrap gap-2">
+        {r.tags.map((t) => (
+          <span key={t} className="glass px-2 py-1 rounded-md text-xs text-muted-foreground">
+            {t}
+          </span>
+        ))}
+      </div>
+    </div>
+  </a>
+);
 
 export default Realisations;

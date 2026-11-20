@@ -5,7 +5,6 @@ import bic from "@/assets/realisations/bic.webp";
 import barka from "@/assets/realisations/barka.webp";
 import marieeve from "@/assets/realisations/marieeve.webp";
 import orfin from "@/assets/realisations/orfin.webp";
-import bangre from "@/assets/realisations/bangre.webp";
 
 export interface Realisation {
   name: string;
@@ -15,6 +14,10 @@ export interface Realisation {
   url: string;
   image: string;
   tags: string[];
+  /** Projet mis en avant (grande carte en tête de section) */
+  featured?: boolean;
+  /** Produit conçu et exploité par Meltech */
+  inHouse?: boolean;
 }
 
 /**
@@ -23,6 +26,18 @@ export interface Realisation {
  * dès que vous l'avez — c'est ce qui convainc le plus.
  */
 export const REALISATIONS: Realisation[] = [
+  {
+    name: "OrFin",
+    sector: "Finance personnelle",
+    type: "Application SaaS — notre projet phare",
+    summary:
+      "Conçue, développée et commercialisée par Meltech : une application de budget personnel qui calcule votre reste à vivre, anticipe vos dépenses et fonctionne par abonnement, avec essai gratuit de 14 jours. La preuve que nous savons construire, lancer et faire vivre un produit digital de A à Z.",
+    url: "https://orfin.site",
+    image: orfin,
+    tags: ["SaaS", "Abonnement", "Tableaux de bord", "Paiement en ligne"],
+    featured: true,
+    inHouse: true,
+  },
   {
     name: "Pâtisserie Shine",
     sector: "Restauration",
@@ -82,25 +97,5 @@ export const REALISATIONS: Realisation[] = [
     url: "https://marie-eve.vercel.app",
     image: marieeve,
     tags: ["Personnalité", "Galerie", "Partenaires"],
-  },
-  {
-    name: "OrFin",
-    sector: "Finance personnelle",
-    type: "Application SaaS",
-    summary:
-      "Application de budget personnel avec suivi du reste à vivre, essai gratuit et abonnement.",
-    url: "https://orfin.site",
-    image: orfin,
-    tags: ["SaaS", "Abonnement", "Tableaux de bord"],
-  },
-  {
-    name: "Bangre",
-    sector: "Éducation",
-    type: "Application web",
-    summary:
-      "Apprentissage par flashcards à répétition espacée, défis entre amis et statistiques par matière.",
-    url: "https://www.bangre.site",
-    image: bangre,
-    tags: ["EdTech", "Gamification", "Statistiques"],
   },
 ];

@@ -37,13 +37,18 @@ export default function CGV() {
             <div>
               <h2 className="text-xl font-semibold mb-2">2. Paiement</h2>
               <p className="text-muted-foreground">
-                – 30% à la signature du cahier des charges.
+                – Les packs (Starter, Pro, Premium) sont payables en 3 fois sans
+                frais : un tiers à la signature du devis, un tiers à la
+                validation de la maquette, le solde à la livraison.
                 <br />
-                – Le solde à la livraison.
+                – Les autres prestations ponctuelles : 30 % à la signature du
+                devis, le solde à la livraison.
                 <br />
-                – Aucun abonnement n’est obligatoire.
+                – Les offres mensuelles (abonnement site tout compris, fiche
+                Google, chatbot, publicité…) sont facturées chaque mois ; leur
+                durée d’engagement éventuelle est précisée dans le devis.
                 <br />– Une maintenance optionnelle est disponible après les 3
-                mois gratuits offerts : entre 50€ et 150€ selon l’offre choisie.
+                mois offerts, à partir de 50 € par mois selon l’offre choisie.
               </p>
             </div>
 
