@@ -37,12 +37,7 @@ export const businessJsonLd = {
     latitude: SITE.geo.lat,
     longitude: SITE.geo.lng,
   },
-  areaServed: [
-    { "@type": "City", name: "Sartrouville" },
-    { "@type": "AdministrativeArea", name: "Yvelines" },
-    { "@type": "AdministrativeArea", name: "Île-de-France" },
-    { "@type": "Country", name: "France" },
-  ],
+  areaServed: { "@type": "Country", name: "France" },
   sameAs: [SITE.googleBusiness],
 };
 

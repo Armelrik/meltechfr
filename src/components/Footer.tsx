@@ -2,7 +2,6 @@ import { Mail, Phone, MapPin, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SITE } from "@/lib/site";
 import { SERVICES } from "@/data/services";
-import { LOCAL_PAGES } from "@/data/locations";
 import { trackEvent } from "@/lib/analytics";
 
 const linkClass = "text-muted-foreground hover:text-foreground transition-colors";
@@ -48,13 +47,6 @@ const Footer = () => (
             <li><Link to="/#realisations" className={linkClass}>Réalisations</Link></li>
             <li><Link to="/#tarifs" className={linkClass}>Tarifs</Link></li>
             <li><Link to="/contact" className={linkClass}>Contact</Link></li>
-            {LOCAL_PAGES.map((p) => (
-              <li key={p.slug}>
-                <Link to={`/${p.slug}`} className={linkClass}>
-                  {p.h1}
-                </Link>
-              </li>
-            ))}
           </ul>
         </div>
 

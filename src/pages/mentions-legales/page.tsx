@@ -6,7 +6,7 @@ export default function MentionsLegales() {
     <Layout>
       <Seo
         title="Mentions légales | Meltech France"
-        description="Mentions légales du site meltech.fr, édité par Meltech France à Sartrouville."
+        description="Mentions légales du site meltech.fr, édité par Meltech France."
         path="/mentions-legales"
       />
       <section className="py-20 pt-40 container mx-auto px-4">

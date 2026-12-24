@@ -36,7 +36,7 @@ ${STATIC_PATHS.map(
   (u) => `  <url>
     <loc>${SITE_URL}${u === "/" ? "/" : u}</loc>
     <lastmod>${today}</lastmod>
-    <priority>${u === "/" ? "1.0" : u.startsWith("/services") || u.startsWith("/creation") ? "0.8" : u === "/contact" ? "0.7" : "0.3"}</priority>
+    <priority>${u === "/" ? "1.0" : u.startsWith("/services") ? "0.8" : u === "/contact" ? "0.7" : "0.3"}</priority>
   </url>`,
 ).join("\n")}
 </urlset>

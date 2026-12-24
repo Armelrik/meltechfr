@@ -5,7 +5,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/admin/:path*", "destination": "/", "permanent": true }
+    { "source": "/admin/:path*", "destination": "/", "permanent": true },
+    { "source": "/creation-site-internet-sartrouville", "destination": "/", "permanent": true },
+    { "source": "/creation-site-internet-yvelines", "destination": "/", "permanent": true }
   ],
   "headers": [
     {
