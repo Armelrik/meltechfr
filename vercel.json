@@ -4,6 +4,9 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "regions": ["fra1"],
+  "functions": { "api/apercu.ts": { "maxDuration": 60 } },
+  "rewrites": [{ "source": "/apercu/:id", "destination": "/apercu" }],
   "redirects": [
     { "source": "/admin/:path*", "destination": "/", "permanent": true },
     { "source": "/creation-site-internet-sartrouville", "destination": "/", "permanent": true },

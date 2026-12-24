@@ -45,6 +45,7 @@ const Footer = () => (
           <ul className="space-y-2 text-sm">
             <li><Link to="/" className={linkClass}>Accueil</Link></li>
             <li><Link to="/#realisations" className={linkClass}>Réalisations</Link></li>
+            <li><Link to="/creer-mon-site" className={linkClass}>Voir un aperçu de mon site</Link></li>
             <li><Link to="/#tarifs" className={linkClass}>Tarifs</Link></li>
             <li><Link to="/contact" className={linkClass}>Contact</Link></li>
           </ul>

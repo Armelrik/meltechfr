@@ -1,69 +1,62 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { CREATION_SERVICES, GROWTH_SERVICES, type Service } from "@/data/services";
-import ServiceVisual from "@/components/ServiceVisual";
-
-const ServiceCard = ({ service }: { service: Service }) => {
-  const Icon = service.icon;
-  return (
-    <Link
-      to={`/services/${service.slug}`}
-      className="glass-card p-6 rounded-2xl group animate-scale-in flex flex-col"
-    >
-      <div className="relative overflow-hidden rounded-xl mb-6 h-44">
-        <ServiceVisual
-          service={service}
-          className="group-hover:scale-110 transition-transform duration-500"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
-        <div className="absolute bottom-4 left-4 glass p-3 rounded-lg">
-          <Icon className="w-6 h-6 text-primary" />
-        </div>
-        <div className="absolute bottom-4 right-4 glass px-3 py-1 rounded-full text-xs font-semibold">
-          {service.priceFrom === "Sur devis" ? "Sur devis" : `dès ${service.priceFrom}`}
-        </div>
-      </div>
-      <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
-      <p className="text-muted-foreground mb-4 flex-1">{service.short}</p>
-      <span className="inline-flex items-center text-primary font-medium">
-        En savoir plus
-        <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-      </span>
-    </Link>
-  );
-};
+import { BESOINS, PACK_RESTAURANT, prixAffiche } from "@/data/services";
 
 const Services = () => (
   <section id="services" className="py-20 relative scroll-mt-24">
-    <div className="container mx-auto px-4">
-      <div className="text-center mb-16 animate-fade-in">
+    <div className="container mx-auto px-4 max-w-7xl">
+      <div className="text-center mb-12 animate-fade-in">
         <h2 className="text-4xl md:text-5xl font-bold mb-4">
-          Nos <span className="text-gradient">services</span>
+          De quoi avez-vous <span className="text-gradient">besoin</span> ?
         </h2>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          Nous créons votre outil digital, puis nous vous aidons à le faire
-          rapporter, mois après mois.
+          Un site, des clients, du temps : commencez par ce qui compte le plus
+          pour vous.
         </p>
       </div>
 
-      <h3 className="text-2xl font-semibold mb-8 max-w-7xl mx-auto">Créer votre projet</h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto mb-20">
-        {CREATION_SERVICES.map((s) => (
-          <ServiceCard key={s.slug} service={s} />
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+        {BESOINS.map(({ id, titre, texte, icon: Icon, services }) => (
+          <div key={id} className="glass-card p-6 md:p-8 rounded-2xl animate-scale-in">
+            <Icon className="w-9 h-9 text-primary mb-5" aria-hidden="true" />
+            <h3 className="text-2xl font-bold mb-2">{titre}</h3>
+            <p className="text-muted-foreground mb-5">{texte}</p>
+            <ul className="divide-y divide-white/10">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    to={`/services/${s.slug}`}
+                    className="group py-3 flex items-center justify-between gap-4 hover:text-primary transition-colors"
+                  >
+                    <span>
+                      <span className="block font-medium">{s.title}</span>
+                      <span className="block text-sm text-muted-foreground">{prixAffiche(s)}</span>
+                    </span>
+                    <ArrowRight className="w-4 h-4 flex-shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
 
-      <h3 className="text-2xl font-semibold mb-2 max-w-7xl mx-auto">
-        Développer votre activité
-      </h3>
-      <p className="text-muted-foreground mb-8 max-w-7xl mx-auto">
-        Des offres mensuelles pour gagner en visibilité, en clients et en temps.
-      </p>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-        {GROWTH_SERVICES.map((s) => (
-          <ServiceCard key={s.slug} service={s} />
-        ))}
-      </div>
+      <Link
+        to={`/services/${PACK_RESTAURANT.slug}`}
+        className="group glass-card border-2 border-primary rounded-2xl p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6"
+      >
+        <PACK_RESTAURANT.icon className="w-12 h-12 text-primary flex-shrink-0" aria-hidden="true" />
+        <span className="flex-1">
+          <span className="block text-2xl font-bold mb-1">Vous tenez un restaurant ?</span>
+          <span className="block text-muted-foreground">
+            Site, menu avec QR code, réservation et commande en ligne, sans commission sur vos ventes.
+          </span>
+        </span>
+        <span className="inline-flex items-center font-semibold whitespace-nowrap">
+          {PACK_RESTAURANT.title}, {prixAffiche(PACK_RESTAURANT)}
+          <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+        </span>
+      </Link>
     </div>
   </section>
 );

@@ -18,11 +18,11 @@ import service3 from "@/assets/service3.webp";
 import service4 from "@/assets/service4.webp";
 import serviceSupport from "@/assets/service-support.webp";
 
-export type ServiceCategory = "creation" | "croissance";
+export type ServiceCategory = "creer" | "clients" | "temps";
 
 export interface Service {
   slug: string;
-  /** creation = projets ponctuels ; croissance = offres récurrentes */
+  /** Besoin auquel répond le service (voir BESOINS) */
   category: ServiceCategory;
   icon: LucideIcon;
   title: string;
@@ -47,7 +47,7 @@ export interface Service {
 export const SERVICES: Service[] = [
   {
     slug: "creation-site-web",
-    category: "creation",
+    category: "creer",
     icon: Globe,
     title: "Création de sites web",
     short:
@@ -103,7 +103,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "application-mobile",
-    category: "creation",
+    category: "creer",
     icon: Smartphone,
     title: "Applications mobiles",
     short:
@@ -155,7 +155,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "pack-site-application",
-    category: "creation",
+    category: "creer",
     icon: Package,
     title: "Pack Site + App",
     short: "Solution complète pour une expérience digitale unifiée et cohérente.",
@@ -196,7 +196,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "maintenance-support",
-    category: "creation",
+    category: "temps",
     icon: Wrench,
     title: "Maintenance & Support",
     short: "Votre projet reste performant et sécurisé avec notre support technique continu.",
@@ -238,7 +238,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "formation",
-    category: "creation",
+    category: "temps",
     icon: GraduationCap,
     title: "Formation",
     short: "Prenez en main vos outils digitaux avec nos formations personnalisées.",
@@ -277,7 +277,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "fiche-google-referencement-local",
-    category: "croissance",
+    category: "clients",
     icon: MapPin,
     title: "Fiche Google & SEO local",
     short: "Apparaissez en tête sur Google Maps quand on cherche votre métier près de chez vous.",
@@ -316,7 +316,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "pack-restaurant",
-    category: "croissance",
+    category: "creer",
     icon: UtensilsCrossed,
     title: "Pack Restaurant",
     short: "Site, menu QR code, réservation et commande en ligne : tout pour remplir votre salle.",
@@ -355,7 +355,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "chatbot-ia-whatsapp",
-    category: "croissance",
+    category: "temps",
     icon: Bot,
     title: "Chatbot IA & WhatsApp",
     short: "Un assistant qui répond à vos clients 24h/24 et prend les rendez-vous à votre place.",
@@ -394,7 +394,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "automatisations",
-    category: "croissance",
+    category: "temps",
     icon: Workflow,
     title: "Automatisations",
     short: "Devis, relances, factures, CRM : on automatise les tâches qui vous font perdre du temps.",
@@ -431,7 +431,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "abonnement-site-tout-compris",
-    category: "croissance",
+    category: "creer",
     icon: RefreshCw,
     title: "Abonnement site tout compris",
     short: "Votre site, l'hébergement, la maintenance et les modifications, pour un prix mensuel fixe.",
@@ -470,7 +470,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "gestion-publicite-google-meta",
-    category: "croissance",
+    category: "clients",
     icon: Megaphone,
     title: "Publicité Google & Meta",
     short: "Des campagnes Google Ads, Facebook et Instagram pilotées pour générer des appels et des ventes.",
@@ -509,5 +509,36 @@ export const SERVICES: Service[] = [
 
 export const getService = (slug?: string) => SERVICES.find((s) => s.slug === slug);
 
-export const CREATION_SERVICES = SERVICES.filter((s) => s.category === "creation");
-export const GROWTH_SERVICES = SERVICES.filter((s) => s.category === "croissance");
+/** « dès 690 € », ou « Sur devis » */
+export const prixAffiche = (s: Service) =>
+  s.priceFrom === "Sur devis" ? s.priceFrom : `dès ${s.priceFrom}`;
+
+/** Offre phare, présentée à part des trois besoins. */
+export const PACK_RESTAURANT = getService("pack-restaurant")!;
+
+const pour = (c: ServiceCategory) =>
+  SERVICES.filter((s) => s.category === c && s !== PACK_RESTAURANT);
+
+export const BESOINS = [
+  {
+    id: "creer",
+    titre: "Créer mon site",
+    texte: "Un site ou une application, à payer en 3 fois ou en abonnement.",
+    icon: Globe,
+    services: pour("creer"),
+  },
+  {
+    id: "clients",
+    titre: "Trouver des clients",
+    texte: "Être visible sur Google et les réseaux quand on vous cherche.",
+    icon: Megaphone,
+    services: pour("clients"),
+  },
+  {
+    id: "temps",
+    titre: "Gagner du temps",
+    texte: "Laisser la technique et les tâches répétitives à d'autres.",
+    icon: Workflow,
+    services: pour("temps"),
+  },
+];

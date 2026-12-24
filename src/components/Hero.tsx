@@ -1,5 +1,6 @@
 import BookCallButton from "@/components/BookCallButton";
 import heroImage from "@/assets/hero-bg.webp";
+import { Link } from "react-router-dom";
 import { trackEvent } from "@/lib/analytics";
 
 const Hero = () => {
@@ -49,13 +50,13 @@ const Hero = () => {
             <p className="text-sm text-muted-foreground">
               Gratuit · Maquette offerte sous 48 h · Paiement en 3 fois
             </p>
-            <a
-              href="#realisations"
-              onClick={() => trackEvent("cta_click", { location: "hero", cta: "realisations" })}
-              className="text-sm underline underline-offset-4 text-muted-foreground hover:text-foreground transition-colors"
+            <Link
+              to="/creer-mon-site"
+              onClick={() => trackEvent("cta_click", { location: "hero", cta: "apercu" })}
+              className="underline underline-offset-4 hover:text-primary transition-colors"
             >
-              ou voir nos réalisations
-            </a>
+              Voir un aperçu de mon site
+            </Link>
           </div>
         </div>
 

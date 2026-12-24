@@ -85,6 +85,14 @@ const ServiceDetailPage = () => {
             <p className="text-sm text-muted-foreground mt-3">
               Gratuit · Maquette offerte sous 48 h · Paiement en 3 fois
             </p>
+            {service.category === "creer" && service.slug !== "application-mobile" && (
+              <Link
+                to={`/creer-mon-site${service.slug === "pack-restaurant" ? "?metier=restaurant" : ""}`}
+                className="inline-block mt-4 underline underline-offset-4 hover:text-primary transition-colors"
+              >
+                Voir un aperçu de mon site
+              </Link>
+            )}
           </div>
           <div className="glass-card p-4 rounded-2xl">
             <div className="h-[320px] rounded-xl overflow-hidden">

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Check, ArrowRight } from "lucide-react";
 import Layout from "@/components/Layout";
 import Seo from "@/components/Seo";
-import { CREATION_SERVICES, GROWTH_SERVICES, type Service } from "@/data/services";
+import { BESOINS, PACK_RESTAURANT, type Service } from "@/data/services";
 import ServiceVisual from "@/components/ServiceVisual";
 import BookCallButton from "@/components/BookCallButton";
 
@@ -25,12 +25,14 @@ const ServicesPage = () => (
       </div>
     </section>
 
-    <ServiceList title="Créer votre projet" services={CREATION_SERVICES} />
     <ServiceList
-      title="Développer votre activité"
-      subtitle="Des offres mensuelles pour gagner en visibilité, en clients et en temps."
-      services={GROWTH_SERVICES}
+      title="Vous tenez un restaurant ?"
+      subtitle="Une offre pensée pour les restaurants, pâtisseries et traiteurs."
+      services={[PACK_RESTAURANT]}
     />
+    {BESOINS.map((b) => (
+      <ServiceList key={b.id} title={b.titre} subtitle={b.texte} services={b.services} />
+    ))}
   </Layout>
 );
 

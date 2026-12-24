@@ -1,4 +1,5 @@
 import { Check, Palette, CreditCard, Wrench } from "lucide-react";
+import { Link } from "react-router-dom";
 import BookCallButton from "@/components/BookCallButton";
 
 const PACKS = [
@@ -55,6 +56,12 @@ const PACKS = [
     ],
     popular: false,
   },
+];
+
+const ABONNEMENTS = [
+  { name: "Essentiel", price: "59 €", text: "Un site vitrine" },
+  { name: "Pro", price: "99 €", text: "Plus de pages et de modifications" },
+  { name: "Premium", price: "149 €", text: "Fonctionnalités avancées et suivi SEO" },
 ];
 
 const BADGES = [
@@ -138,6 +145,42 @@ const Pricing = () => (
           </div>
         ))}
       </div>
+
+      <div className="glass-card rounded-2xl p-6 md:p-8 max-w-7xl mx-auto mt-8">
+        <div className="grid lg:grid-cols-[1fr_1.6fr] gap-8 items-center">
+          <div>
+            <h3 className="text-2xl font-bold mb-2">Ou votre site en abonnement</h3>
+            <p className="text-muted-foreground mb-4">
+              Création, hébergement, maintenance et modifications inclus, pour un
+              prix fixe par mois. Une durée minimale s'applique, indiquée dans le devis.
+            </p>
+            <Link
+              to="/services/abonnement-site-tout-compris"
+              className="underline underline-offset-4 hover:text-primary transition-colors"
+            >
+              Voir ce qui est inclus
+            </Link>
+          </div>
+          <ul className="grid sm:grid-cols-3 gap-4">
+            {ABONNEMENTS.map((a) => (
+              <li key={a.name} className="glass rounded-xl p-5">
+                <p className="font-semibold">{a.name}</p>
+                <p className="mb-2">
+                  <span className="text-3xl font-bold text-gradient">{a.price}</span>
+                  <span className="text-sm text-muted-foreground"> /mois</span>
+                </p>
+                <p className="text-sm text-muted-foreground">{a.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p className="text-center mt-10">
+        Vous hésitez ?{" "}
+        <Link to="/creer-mon-site" className="underline underline-offset-4 hover:text-primary transition-colors">
+          Voir un aperçu de mon site
+        </Link>
+      </p>
     </div>
   </section>
 );

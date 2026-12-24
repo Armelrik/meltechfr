@@ -7,7 +7,10 @@ type EventName =
   | "email_click"
   | "lead_submit"
   | "pack_select"
-  | "realisation_click";
+  | "realisation_click"
+  | "apercu_etape"
+  | "apercu_genere"
+  | "apercu_retouche";
 
 /** Événement personnalisé Vercel Analytics (n'interrompt jamais l'UI). */
 export function trackEvent(

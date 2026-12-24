@@ -29,6 +29,9 @@ for (const url of STATIC_PATHS) {
 // Page 404 servie par Vercel (avec le vrai code HTTP 404) pour les URL inconnues
 write("/404", path.join(dist, "404.html"));
 
+// Coquille de /apercu/:id (réécriture dans vercel.json) : le contenu est chargé par le navigateur
+write("/apercu/_", path.join(dist, "apercu.html"));
+
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -36,7 +39,7 @@ ${STATIC_PATHS.map(
   (u) => `  <url>
     <loc>${SITE_URL}${u === "/" ? "/" : u}</loc>
     <lastmod>${today}</lastmod>
-    <priority>${u === "/" ? "1.0" : u.startsWith("/services") ? "0.8" : u === "/contact" ? "0.7" : "0.3"}</priority>
+    <priority>${u === "/" ? "1.0" : u.startsWith("/services") || u === "/creer-mon-site" ? "0.8" : u === "/contact" ? "0.7" : "0.3"}</priority>
   </url>`,
 ).join("\n")}
 </urlset>
